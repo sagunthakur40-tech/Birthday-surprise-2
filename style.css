@@ -1,0 +1,184 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1a1a2e;
+    color: #fff;
+    overflow: hidden;
+    height: 100%;
+}
+
+/* --- Login Page Styles --- */
+#login-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    position: relative;
+}
+
+.login-box {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(234, 84, 85, 0.5);
+    text-align: center;
+    z-index: 2;
+    border: 1px solid #e94560;
+}
+
+.login-box h2 {
+    margin-bottom: 20px;
+    color: #e94560;
+}
+
+.login-box input {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 5px;
+    background: #2a2a3e;
+    color: #fff;
+    font-size: 16px;
+}
+
+.login-box input[readonly] {
+    background: #2a2a3e;
+    font-weight: bold;
+    text-align: center;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 12px;
+    background-color: #e94560;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 18px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background-color 0.3s;
+}
+
+.login-box button:hover {
+    background-color: #f82a4b;
+}
+
+#error-message {
+    color: #ffcccc;
+    margin-top: 10px;
+    height: 20px;
+}
+
+/* --- Emoji Animation --- */
+#emoji-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.emoji {
+    position: absolute;
+    bottom: -50px;
+    font-size: 2rem;
+    animation: floatUp 12s linear infinite;
+    user-select: none;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+
+/* --- Gallery Page Styles --- */
+#gallery-page {
+    display: none; /* Initially hidden */
+    padding: 20px;
+    text-align: center;
+    animation: fadeIn 1s ease-in-out;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.gallery-container {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 90%;
+    max-height: 90vh;
+}
+
+#gallery-image {
+    max-width: 100%;
+    max-height: 55vh;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(234, 84, 85, 0.4);
+    margin-bottom: 20px;
+    border: 3px solid #e94560;
+        /* ▼▼▼ YEH NAYA CODE DAALEIN ▼▼▼ */
+    opacity: 0; /* Default hidden */
+    animation: fadeInImage 0.8s ease-out forwards; /* Har load par animation */
+}
+
+/* ▼▼▼ NAYA ANIMATION KEYFRAME ADD KAREIN ▼▼▼ */
+@keyframes fadeInImage {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+#gallery-text {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    min-height: 50px;
+    /* ▼▼▼ YEH LINE ADD KARNI HAI ▼▼▼ */
+    animation: slideUpFadeIn 0.8s ease-out forwards;
+}
+
+#next-btn {
+    padding: 12px 30px;
+    background-color: #e94560;
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    font-size: 18px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s;
+}
+
+#next-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(234, 84, 85, 0.6);
+}
+
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+/* Text Animation ke liye naya code */
+@keyframes slideUpFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px); /* 20px neeche se start hoga */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0); /* Apni asli jagah par aa jayega */
+    }
+}
